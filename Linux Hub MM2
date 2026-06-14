@@ -1,0 +1,168 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Linux Hub MM2",
+    LoadingTitle = "Linux Hub MM2",
+    LoadingSubtitle = "by Linux",
+    ConfigurationSaving = {
+        Enabled = false
+    }
+})
+
+-- Serviços
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+---------------------------------------------------
+-- Tabs
+---------------------------------------------------
+
+local CombatTab = Window:CreateTab("Combate", 4483362458)
+local SpecialTab = Window:CreateTab("Funções especiais", 4483362458)
+local AdvancedTab = Window:CreateTab("Funções avançadas", 4483362458)
+local BugTab = Window:CreateTab("Relatar bug no script", 4483362458)
+
+---------------------------------------------------
+-- COMBATE
+---------------------------------------------------
+
+CombatTab:CreateButton({
+    Name = "Shoot Murderer (Visual)",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Shoot Murderer",
+            Content = "Função visual apenas.",
+            Duration = 3
+        })
+
+        local gui = Instance.new("ScreenGui")
+        gui.Name = "ShootGui"
+        gui.Parent = game.CoreGui
+
+        local button = Instance.new("TextButton")
+        button.Size = UDim2.new(0,150,0,50)
+        button.Position = UDim2.new(0,10,0.8,0)
+        button.BackgroundColor3 = Color3.fromRGB(0,0,0)
+        button.TextColor3 = Color3.new(1,1,1)
+        button.Text = "Shoot Murderer"
+        button.Parent = gui
+
+        button.MouseButton1Click:Connect(function()
+            Rayfield:Notify({
+                Title = "Shoot",
+                Content = "Função indisponível por segurança.",
+                Duration = 3
+            })
+        end)
+    end
+})
+
+CombatTab:CreateButton({
+    Name = "Knife Button (Visual)",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Knife",
+            Content = "Botão visual criado.",
+            Duration = 3
+        })
+    end
+})
+
+---------------------------------------------------
+-- FUNÇÕES ESPECIAIS
+---------------------------------------------------
+
+local infJump = false
+
+SpecialTab:CreateToggle({
+    Name = "Infinite Jump",
+    CurrentValue = false,
+    Callback = function(Value)
+        infJump = Value
+    end
+})
+
+UIS.JumpRequest:Connect(function()
+    if infJump and LocalPlayer.Character then
+        LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+SpecialTab:CreateSlider({
+    Name = "Velocidade",
+    Range = {16, 100},
+    Increment = 1,
+    CurrentValue = 16,
+    Callback = function(Value)
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = Value
+        end
+    end
+})
+
+SpecialTab:CreateButton({
+    Name = "Redefinir velocidade",
+    Callback = function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        end
+    end
+})
+
+SpecialTab:CreateSlider({
+    Name = "Jump Power",
+    Range = {50, 200},
+    Increment = 5,
+    CurrentValue = 50,
+    Callback = function(Value)
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+            LocalPlayer.Character.Humanoid.JumpPower = Value
+        end
+    end
+})
+
+---------------------------------------------------
+-- FUNÇÕES AVANÇADAS
+---------------------------------------------------
+
+local espEnabled = false
+
+AdvancedTab:CreateToggle({
+    Name = "ESP Player",
+    CurrentValue = false,
+    Callback = function(Value)
+        espEnabled = Value
+
+        for _,plr in pairs(Players:GetPlayers()) do
+            if plr ~= LocalPlayer and plr.Character then
+                local old = plr.Character:FindFirstChild("LinuxESP")
+                if old then
+                    old:Destroy()
+                end
+
+                if espEnabled then
+                    local hl = Instance.new("Highlight")
+                    hl.Name = "LinuxESP"
+                    hl.FillTransparency = 1
+                    hl.OutlineColor = Color3.fromRGB(255,0,0)
+                    hl.OutlineTransparency = 0
+                    hl.Parent = plr.Character
+                end
+            end
+        end
+    end
+})
+
+---------------------------------------------------
+-- RELATAR BUG
+---------------------------------------------------
+
+BugTab:CreateButton({
+    Name = "Relatar bug",
+    Callback = function()
+        LocalPlayer:Kick(
+            "Reason: Relate o bug no nosso Discord ou TikTok @gengar776"
+        )
+    end
+})
